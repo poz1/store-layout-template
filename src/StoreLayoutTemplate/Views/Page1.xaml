@@ -2,7 +2,6 @@
   x:Class="StoreLayoutTemplate.Views.Page1"
   xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
   xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
-  xmlns:controls="using:StoreLayoutTemplate.Controls"
   xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
   xmlns:local="using:StoreLayoutTemplate.Views"
   xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
@@ -35,18 +34,16 @@
           </Border>
           <TextBlock
             Margin="36,30"
-            Style="{ThemeResource PageTitleTextBlockStyle}"
-            Text="Page title" />
+            Text="{Binding PageTitle}" />
           <StackPanel
             MaxWidth="300"
             Margin="36,0,0,0"
             HorizontalAlignment="Left"
             VerticalAlignment="Center">
-            <TextBlock Style="{ThemeResource TitleTextBlockStyle}" Text="App title" />
+            <TextBlock Text="{Binding AppTitle}" />
             <TextBlock
               Opacity="0.75"
-              Style="{ThemeResource BaseTextBlockStyle}"
-              Text="Some kind of content" />
+              Text="{Binding AppDescription}" />
             <Button Margin="0,36,0,0">
               <StackPanel Padding="10,0" Orientation="Horizontal">
                 <FontIcon
@@ -60,14 +57,13 @@
         </Grid>
         <TextBlock
           Margin="0,36,0,0"
-          Style="{ThemeResource SectionTitleTextBlockStyle}"
           Text="Another section" />
         <GridView
           x:Name="ContentGridView"
           Height="270"
           Margin="-12,0,-24,0"
           Padding="12"
-          ItemContainerStyle="{ThemeResource CustomGridViewItemStyle}"
+          ItemsSource="{Binding ContentItems}"
           ScrollViewer.VerticalScrollBarVisibility="Hidden"
           ScrollViewer.VerticalScrollMode="Disabled"
           SelectionMode="None">
@@ -77,15 +73,22 @@
           <GridView.ItemTemplate>
             <DataTemplate>
               <Grid Width="400" Height="120">
-                <controls:CustomCard>
+                <Border Background="{ThemeResource CardBackgroundFillColorDefaultBrush}" 
+                        BorderBrush="{ThemeResource CardStrokeColorDefaultBrush}"
+                        BorderThickness="1"
+                        CornerRadius="8">
                   <StackPanel Margin="20" VerticalAlignment="Center">
                     <TextBlock
                       FontSize="16"
                       FontWeight="SemiBold"
-                      Text="{Binding}" />
+                      Text="{Binding Title}" />
+                    <TextBlock
+                      Margin="0,4,0,0"
+                      Opacity="0.75"
+                      Text="{Binding Description}" />
                     <TextBlock Text="Description" />
                   </StackPanel>
-                </controls:CustomCard>
+                </Border>
               </Grid>
             </DataTemplate>
           </GridView.ItemTemplate>

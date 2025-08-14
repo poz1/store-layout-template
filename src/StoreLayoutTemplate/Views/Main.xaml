@@ -15,7 +15,7 @@
       <RowDefinition Height="*" />
     </Grid.RowDefinitions>
 
-    <Grid x:Name="TitleBarGrid" Background="Transparent">
+    <Grid x:Name="TitleBarGrid" Background="Transparent" Opacity="{Binding TitleBarOpacity}">
       <Grid.OpacityTransition>
         <ScalarTransition Duration="0:0:0.083" />
       </Grid.OpacityTransition>
@@ -44,7 +44,7 @@
         VerticalAlignment="Center"
         FontFamily="Segoe UI Variable Text"
         FontSize="12"
-        Text="Store Layout Template" />
+        Text="{Binding WindowTitle}" />
     </Grid>
 
     <Grid HorizontalAlignment="Stretch">
@@ -74,7 +74,7 @@
       IsBackEnabled="False"
       IsPaneOpen="True"
       IsPaneToggleButtonVisible="False"
-      IsSettingsVisible="False"
+      IsSettingsVisible="True"
       IsTitleBarAutoPaddingEnabled="False"
       ItemInvoked="Navigate"
       OpenPaneLength="72"
@@ -82,7 +82,7 @@
       Style="{ThemeResource StoreNavigationViewStyle}">
 
       <muxc:NavigationView.MenuItems>
-        <muxc:NavigationViewItem Content="Page 1">
+        <muxc:NavigationViewItem Content="Page 1" Tag="page1">
           <muxc:NavigationViewItem.Icon>
             <FontIcon
               Margin="-3"
@@ -90,7 +90,7 @@
               Glyph="" />
           </muxc:NavigationViewItem.Icon>
         </muxc:NavigationViewItem>
-        <muxc:NavigationViewItem Content="Page 2">
+        <muxc:NavigationViewItem Content="Page 2" Tag="page2">
           <muxc:NavigationViewItem.Icon>
             <FontIcon
               Margin="-3"

@@ -11,5 +11,27 @@
     Background="{ThemeResource LayerFillColorDefaultBrush}"
     BorderBrush="{ThemeResource CardStrokeColorDefaultBrush}"
     BorderThickness="1,1,0,0"
-    CornerRadius="8,0,0,0" />
+    CornerRadius="8,0,0,0">
+    <ScrollViewer VerticalScrollBarVisibility="Auto" VerticalScrollMode="Auto">
+      <StackPanel Margin="36,24">
+        <TextBlock
+          Text="Settings" />
+        
+        <StackPanel Margin="0,24,0,0">
+          <TextBlock
+            Text="Theme" />
+          <ComboBox
+            Margin="0,8,0,0"
+            MinWidth="200"
+            ItemsSource="{Binding ThemeOptions}"
+            SelectedIndex="{Binding SelectedThemeIndex, Mode=TwoWay}" />
+          
+          <Button
+            Margin="0,16,0,0"
+            Content="Apply Theme"
+            Command="{Binding ApplyThemeCommand}" />
+        </StackPanel>
+      </StackPanel>
+    </ScrollViewer>
+  </Grid>
 </Page>

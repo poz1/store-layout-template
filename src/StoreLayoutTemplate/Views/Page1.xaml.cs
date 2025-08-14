@@ -1,23 +1,20 @@
-﻿using System.Collections.Generic;
+﻿using StoreLayoutTemplate.ViewModels;
+using StoreLayoutTemplate.Infrastructure;
 
-using Windows.UI.Xaml.Controls;
+using Microsoft.UI.Xaml.Controls;
 
 namespace StoreLayoutTemplate.Views
 {
   public sealed partial class Page1 : Page
   {
+    public Page1ViewModel ViewModel { get; }
+
     public Page1()
     {
       InitializeComponent();
-
-      var items = new List<string>();
-
-      for (int i = 0; i < 10; i++)
-      {
-        items.Add($"Item {i}");
-      }
-
-      ContentGridView.ItemsSource = items;
+      
+      ViewModel = ServiceContainer.Instance.GetService<Page1ViewModel>();
+      DataContext = ViewModel;
     }
   }
 }

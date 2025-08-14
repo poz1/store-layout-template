@@ -7,7 +7,49 @@
     xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
     mc:Ignorable="d">
 
-    <Grid>
-    <TextBlock Text="Page 2" />
+    <Grid
+      Background="{ThemeResource LayerFillColorDefaultBrush}"
+      BorderBrush="{ThemeResource CardStrokeColorDefaultBrush}"
+      BorderThickness="1,1,0,0"
+      CornerRadius="8,0,0,0">
+      <ScrollViewer VerticalScrollBarVisibility="Auto" VerticalScrollMode="Auto">
+        <StackPanel Margin="36,24">
+          <TextBlock
+            Text="Page 2 - MVVM Demo" />
+          <TextBlock
+            Margin="0,8,0,0"
+            Text="{Binding StatusMessage}" />
+          
+          <ListView
+            x:Name="ItemsListView"
+            Margin="0,24,0,0"
+            MaxHeight="400"
+            ItemsSource="{Binding ContentItems}"
+            SelectedItem="{Binding SelectedItem, Mode=TwoWay}">
+            <ListView.ItemTemplate>
+              <DataTemplate>
+                <Grid Margin="0,8">
+                  <StackPanel>
+                    <TextBlock
+                      FontSize="16"
+                      FontWeight="SemiBold"
+                      Text="{Binding Title}" />
+                    <TextBlock
+                      Margin="0,4,0,0"
+                      Opacity="0.75"
+                      Text="{Binding Description}" />
+                  </StackPanel>
+                </Grid>
+              </DataTemplate>
+            </ListView.ItemTemplate>
+          </ListView>
+          
+          <Button
+            Margin="0,24,0,0"
+            Content="Select First Item"
+            Command="{Binding SelectItemCommand}"
+            CommandParameter="{Binding ContentItems[0]}" />
+        </StackPanel>
+      </ScrollViewer>
     </Grid>
 </Page>

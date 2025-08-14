@@ -2,48 +2,36 @@
 using System.Linq;
 
 using Microsoft.UI.Xaml.Controls;
+using StoreLayoutTemplate.ViewModels;
+using StoreLayoutTemplate.Infrastructure;
+using StoreLayoutTemplate.Services;
 
-using Windows.UI.Core;
-using Windows.UI.Xaml;
-using Windows.UI.Xaml.Controls;
+using Microsoft.UI.Xaml;
 
 namespace StoreLayoutTemplate.Views
 {
   public sealed partial class Main : Page
   {
+    public MainViewModel ViewModel { get; }
+
     public Main()
     {
+      ViewModel = ServiceContainer.Instance.GetService<MainViewModel>();
+      DataContext = ViewModel;
+      
       InitializeComponent();
 
-      if (Environment.OSVersion.Version.Build >= 22000)
-      {
-        SetValue(BackdropMaterial.ApplyToRootOrPageBackgroundProperty, true);
-      }
-
-      Window.Current.SetTitleBar(TitleBarGrid);
-
-      Window.Current.Activated += (s, e) =>
-      {
-        TitleBarGrid.Opacity = e.WindowActivationState != CoreWindowActivationState.Deactivated ? 1 : 0.5;
-      };
-
-      NavigationViewControl.SelectedItem = NavigationViewControl.MenuItems.First();
-
-      ContentFrame.Navigate(typeof(Page1));
+      // Set up navigation service
+      var navigationService = ServiceContainer.Instance.GetService<INavigationService>();
+      navigationService.SetFrame(ContentFrame);
+      
+      // Initialize the ViewModel
+      ViewModel.Initialize();
     }
 
     private void Navigate(Microsoft.UI.Xaml.Controls.NavigationView sender, Microsoft.UI.Xaml.Controls.NavigationViewItemInvokedEventArgs args)
     {
-      var index = sender.MenuItems.IndexOf(args.InvokedItemContainer);
-
-      if (index == -1)
-      {
-        ContentFrame.Navigate(typeof(Settings));
-
-        return;
-      }
-
-      ContentFrame.Navigate(index % 2 == 0 ? typeof(Page1) : typeof(Page2));
+      ViewModel.NavigationCommand.Execute(args);
     }
   }
 }

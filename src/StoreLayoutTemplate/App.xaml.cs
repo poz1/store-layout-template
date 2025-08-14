@@ -3,53 +3,34 @@
 using StoreLayoutTemplate.Helpers;
 using StoreLayoutTemplate.Services;
 using StoreLayoutTemplate.Views;
+using StoreLayoutTemplate.Infrastructure;
 
-using Windows.ApplicationModel.Activation;
-using Windows.ApplicationModel.Core;
-using Windows.UI.Xaml;
-using Windows.UI.Xaml.Controls;
-using Windows.UI.Xaml.Navigation;
+using Microsoft.UI.Xaml;
+using Microsoft.UI.Xaml.Controls;
+using Microsoft.UI.Xaml.Navigation;
 
 namespace StoreLayoutTemplate
 {
   sealed partial class App : Application
   {
+    public Window MainWindow { get; private set; }
+
     public App()
     {
       InitializeComponent();
 
       SettingsHelper.CreateSettings();
+      
+      // Initialize MVVM infrastructure
+      ServiceContainer.Initialize();
     }
 
     public ThemeService ThemeService { get; private set; }
 
-    protected override void OnLaunched(LaunchActivatedEventArgs e)
+    protected override void OnLaunched(Microsoft.UI.Xaml.LaunchActivatedEventArgs e)
     {
-      Frame rootFrame = Window.Current.Content as Frame;
-
-      var coreTitleBar = CoreApplication.GetCurrentView().TitleBar;
-      coreTitleBar.ExtendViewIntoTitleBar = true;
-
-      ThemeService = new ThemeService(Window.Current);
-      ThemeService.SetTheme();
-
-      if (rootFrame == null)
-      {
-        rootFrame = new Frame();
-        rootFrame.NavigationFailed += OnNavigationFailed;
-
-        Window.Current.Content = rootFrame;
-      }
-
-      if (e.PrelaunchActivated == false)
-      {
-        if (rootFrame.Content == null)
-        {
-          rootFrame.Navigate(typeof(Main), e.Arguments);
-        }
-
-        Window.Current.Activate();
-      }
+      MainWindow = new MainWindow();
+      MainWindow.Activate();
     }
 
     void OnNavigationFailed(object sender, NavigationFailedEventArgs e)
